@@ -1,0 +1,14 @@
+/* Shared by the make-ready and drywall service pages. */
+.service-landing .r-card-grid { margin-top: 1.5rem; }
+.service-landing .service-related { margin: 1.5rem 0 0; }
+.service-finish-photo { margin: 0; }
+.service-finish-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 28rem;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.service-finish-photo figcaption { margin-top: .6rem; color: #4c5258; font-size: .87rem; }
+.service-landing .quote-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
