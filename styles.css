@@ -821,3 +821,44 @@ body.service-dark .section-head, body.service-dark .card, body.service-dark .quo
 /* Final contrast corrections from independent page review. */
 .service-dark .review-band, .service-dark .review-band p, .service-dark .review-band strong { color: #fff; }
 .remodel-page .bathroom-gallery a { color: #17191c; }
+
+.service-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+.service-directory a {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.15rem;
+  border: 1px solid #676767;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.service-directory a:hover, .service-directory a:focus-visible { background: #202020; border-color: #fff; }
+.service-directory strong { display: block; font-size: 1.12rem; text-decoration: underline; text-underline-offset: .18em; }
+.service-directory span { display: block; margin-top: .35rem; color: #dedede; }
+.specialty-links { columns: 2 16rem; column-gap: 2rem; padding-left: 1.2rem; }
+.specialty-links li { break-inside: avoid; }
+.specialty-links a { display: inline-block; padding: .4rem 0; }
+
+@media (max-width: 860px) {
+  /* A header without a menu button must keep its navigation visible. */
+  .nav:has(.brand + .nav-links) { position: relative; top: 0; }
+  .nav-inner > .brand + .nav-links {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: .25rem;
+    padding: 0;
+  }
+  .nav-inner > .brand + .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .5rem .65rem;
+  }
+}

@@ -206,13 +206,14 @@
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" />
 
           <label for="town">Town</label>
-          <input id="town" name="town" autocomplete="address-level2" placeholder="e.g. Lubbock, Lamesa, Wolfforth…" />
+          <input id="town" name="town" autocomplete="address-level2" placeholder="e.g. Lubbock, Wolfforth, Levelland…" />
 
           <label for="service">Job type</label>
           <select id="service" name="job_type">
             <option>General / mix / not sure</option>
             <option>Electrical</option>
-            <option>Plumbing repairs</option>
+            <option data-service-key="plumbing">Plumbing repairs</option>
+            <option data-service-key="handyman">Handyman repairs</option>
             <option>Drywall repair / texture</option>
             <option>Framing / carpentry</option>
             <option>Appliance repair</option>

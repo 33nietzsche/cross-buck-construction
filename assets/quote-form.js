@@ -1,12 +1,20 @@
 (function () {
   "use strict";
 
-  var testMode = new URLSearchParams(window.location.search).get("test") === "1";
+  var params = new URLSearchParams(window.location.search);
+  var testMode = params.get("test") === "1";
   document.querySelectorAll("[data-quote-form]").forEach(function (form) {
     var status = form.querySelector('[role="status"]');
     var button = form.querySelector('[type="submit"]');
     var service = form.querySelector('[name="job_type"]');
     var defaultService = form.getAttribute("data-default-service");
+    var serviceKey = params.get("service");
+    if (serviceKey) {
+      var requestedOption = Array.from(service.options).find(function (option) {
+        return option.dataset.serviceKey === serviceKey;
+      });
+      if (requestedOption) defaultService = requestedOption.value;
+    }
     if (defaultService) service.value = defaultService;
 
     form.addEventListener("submit", async function (event) {
