@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261106-darkservices" />
+  <link rel="stylesheet" href="/styles.css?v=20261208-services" />
   <link rel="stylesheet" href="/assets/remodels.css" />
   <!-- Use the site's existing measurement configuration. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VGGX50Y3KE"></script>
@@ -99,6 +99,7 @@
   ]
 }
   </script>
+  <script defer src="/assets/service-menu.js"></script>
 </head>
 <body class="remodel-page service-landing">
   <a class="r-skip" href="#main-content">Skip to content</a>
@@ -113,7 +114,21 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/services.html">Services</a>
+        <div class="service-switch">
+          <a href="/services.html">Services</a>
+          <details class="service-picker">
+            <summary aria-label="Show service pages"><span aria-hidden="true">▾</span></summary>
+            <ul>
+              <li><a href="/electrician-lubbock-tx.html">Electrical</a></li>
+              <li><a href="/plumbing-lubbock-tx.html">Plumbing</a></li>
+              <li><a href="/handyman-lubbock-tx.html">Handyman</a></li>
+              <li><a href="/remodels-additions-lubbock-tx.html">Bathroom and Kitchen Remodels</a></li>
+              <li><a href="/rental-make-readies-lubbock-tx.html" aria-current="page">Make-readies</a></li>
+              <li><a href="/drywall-framing-lubbock-tx.html">Drywall and Framing</a></li>
+              <li><a href="/painting-lubbock-tx.html">Painting</a></li>
+            </ul>
+          </details>
+        </div>
         <a href="/about.html">About</a>
         <a class="nav-cta" href="#request-quote">Get a quote</a>
       </nav>
@@ -193,22 +208,14 @@
 
           <label for="service">Job type</label>
           <select id="service" name="job_type">
-            <option>General / mix / not sure</option>
+            <option value="General / mix / not sure">General / not sure</option>
             <option>Electrical</option>
-            <option>Plumbing repairs</option>
-            <option>Drywall repair / texture</option>
-            <option>Framing / carpentry</option>
-            <option>Appliance repair</option>
+            <option value="Plumbing repairs">Plumbing</option>
+            <option value="Handyman repairs">Handyman</option>
+            <option value="Bathroom / kitchen remodel">Bathroom and Kitchen Remodels</option>
+            <option value="Make-ready / property turnover" selected>Make-readies</option>
+            <option value="Drywall / framing">Drywall and Framing</option>
             <option>Painting</option>
-            <option selected>Make-ready / property turnover</option>
-            <option>Remodel / addition</option>
-            <option>Solar — well install or house array</option>
-            <option>Welding</option>
-            <option>Operating (caliche / dig &amp; dump)</option>
-            <option>Ranch and farm plumbing / pipeline</option>
-            <option>Corral / pens</option>
-            <option>Fence / gates</option>
-            <option>Concrete</option>
           </select>
 
           <label for="msg">What do you need?</label>
@@ -233,6 +240,17 @@
       </div>
       <div class="footer-nap">Call or text <a href="tel:+18064966999">(806) 496-6999</a><br /><a href="mailto:email@crossbuckconstruction.com">email@crossbuckconstruction.com</a><br /><br /><a href="#request-quote">Get a quote</a> · <a href="/services.html">All services</a> · <a href="/about.html">About Zach</a></div>
     </div>
+    <nav class="wrap service-footer" aria-label="Service pages">
+      <ul>
+        <li><a href="/electrician-lubbock-tx.html">Electrical</a></li>
+        <li><a href="/plumbing-lubbock-tx.html">Plumbing</a></li>
+        <li><a href="/handyman-lubbock-tx.html">Handyman</a></li>
+        <li><a href="/remodels-additions-lubbock-tx.html">Bathroom and Kitchen Remodels</a></li>
+        <li><a href="/rental-make-readies-lubbock-tx.html" aria-current="page">Make-readies</a></li>
+        <li><a href="/drywall-framing-lubbock-tx.html">Drywall and Framing</a></li>
+        <li><a href="/painting-lubbock-tx.html">Painting</a></li>
+      </ul>
+    </nav>
     <div class="wrap footer-links"><a href="https://www.google.com/maps?cid=1025847755234467624" target="_blank" rel="noopener">Google Business Profile</a> · <a href="https://www.facebook.com/profile.php?id=61593959193226" target="_blank" rel="noopener">Facebook</a> · <a href="/privacy.html">Inquiry privacy notice</a></div>
     <div class="wrap review-cta">
       <p><strong>Worked with Cross Buck?</strong> Share your experience to help neighbors choose.</p>
