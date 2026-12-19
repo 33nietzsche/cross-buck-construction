@@ -1,6 +1,32 @@
 (function () {
   "use strict";
 
+  // Keep only a known campaign label for this tab. Never store names, numbers or raw query strings.
+  var params = new URLSearchParams(location.search);
+  var test = params.get("test") === "1";
+  var paid = ["gclid", "wbraid", "gbraid", "msclkid", "fbclid"].some(function (k) { return params.has(k); });
+  var profile = !paid && params.get("utm_source") === "google" &&
+    params.get("utm_medium") === "organic" && params.get("utm_campaign") === "gbp";
+  var source = profile ? "google_business_profile" : "";
+  var key = "crossbuck.gbp.until";
+  if (!test) {
+    try {
+      if (paid || params.has("utm_source") || params.has("utm_campaign") || params.has("utm_medium") ||
+          (document.referrer && new URL(document.referrer).origin !== location.origin)) {
+        sessionStorage.removeItem(key);
+      }
+      if (profile) sessionStorage.setItem(key, String(Date.now() + 1800000));
+    } catch (_) { /* No storage is required to request service. */ }
+  }
+  function fromProfile() {
+    if (test) return false;
+    try { return Number(sessionStorage.getItem(key)) > Date.now(); }
+    catch (_) { return Boolean(source); }
+  }
+  document.addEventListener("crossbuck:quote-source", function (event) {
+    if (fromProfile()) event.detail.lead_source = "Google Business Profile website link";
+  });
+
   // ChatGPT ads (OpenAI) measurement pixel "Cross Buck website".
   // Loaded once per page here, since every page already includes this file.
   try {
@@ -28,6 +54,9 @@
     // Measurement must never prevent a customer from contacting us.
     try {
       if (typeof window.gtag === "function") {
+        if (parameters.send_to === "G-VGGX50Y3KE" && fromProfile()) {
+          parameters.lead_origin = "google_business_profile";
+        }
         window.gtag("event", name, parameters);
       }
     } catch (_) { /* The quote and phone link still work if tracking is blocked. */ }
@@ -59,6 +88,13 @@
     if (!a) return;
     measure("review_click", { send_to: "G-VGGX50Y3KE", placement: a.getAttribute("data-review-link") });
   });
+
+  // These actions are intent signals only, never billable conversions.
+  document.addEventListener("click", function (event) {
+    if (test || !event.target.closest || !event.target.closest('a[href^="sms:"]')) return;
+    measure("sms_click", { send_to: "G-VGGX50Y3KE", page_path: location.pathname });
+  });
+  if (profile && !test) measure("gbp_website_visit", { send_to: "G-VGGX50Y3KE", page_path: location.pathname });
 
   // A phone-link click is an interaction, not proof of a completed call or lead.
   document.addEventListener("click", function (event) {

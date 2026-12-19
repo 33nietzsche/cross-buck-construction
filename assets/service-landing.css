@@ -12,3 +12,8 @@
 }
 .service-finish-photo figcaption { margin-top: .6rem; color: #4c5258; font-size: .87rem; }
 .service-landing .quote-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+
+.ceiling-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1.5rem; margin:1.5rem 0; }
+.ceiling-pair figure { margin:0; }
+.ceiling-pair img { display:block; width:100%; height:clamp(17rem,32vw,26rem); object-fit:contain; background:#f3f2ef; border-radius:6px; }
+.ceiling-pair figcaption { margin-top:.65rem; font-size:.95rem; }

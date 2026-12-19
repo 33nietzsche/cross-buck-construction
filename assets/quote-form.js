@@ -28,6 +28,14 @@
         return;
       }
       data.source_page = window.location.pathname;
+      if (!testMode) {
+        var attribution = {};
+        document.dispatchEvent(new CustomEvent("crossbuck:quote-source", { detail: attribution }));
+        if (attribution.lead_source) data.lead_source = attribution.lead_source;
+        if (window.crypto && typeof crypto.randomUUID === "function") {
+          data.inquiry_reference = "WEB-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+        }
+      }
       if (testMode) data.subject = "TEST ONLY — " + data.subject;
       var controller = new AbortController();
       var timeout = setTimeout(function () { controller.abort(); }, 15000);
