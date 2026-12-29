@@ -19,6 +19,26 @@
   <link rel="icon" href="assets/brand/favicon.png" type="image/png" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261208-services" />
+  <style>
+    @media (min-width: 861px) {
+      .about-intro { grid-template-columns: 1.8fr 1fr; }
+    }
+    .owner-bio {
+      display: grid;
+      grid-template-columns: minmax(0, 34%) 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .owner-bio img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    @media (max-width: 620px) {
+      .owner-bio { grid-template-columns: 1fr; gap: 16px; }
+      .owner-bio img { max-width: 200px; justify-self: center; }
+    }
+  </style>
   <!-- Sitewide business schema (Cross Buck Construction) -->
   <script type="application/ld+json">
 {
@@ -193,16 +213,21 @@
   </div>
 
   <section style="padding-top:8px">
-    <div class="wrap grid-2">
-      <div class="card">
-        <h3>Who’s behind it</h3>
-        <p>
-          I’m Zach. I run Cross Buck Construction from Wolfforth, Texas.
-        </p>
-        <p style="margin-top:12px">
-          I help homeowners and rental managers plan repairs, room updates and make-readies.
-          You deal with the person who shows up. No call center. No mystery crew.
-        </p>
+    <div class="wrap grid-2 about-intro">
+      <div class="card owner-bio">
+        <img src="assets/photos/zach-dill-cross-buck.png" width="800" height="800"
+             alt="Zach Dill, owner of Cross Buck Construction" />
+        <div>
+          <h3>Who’s behind it</h3>
+          <p>
+            I’m Zach. I run Cross Buck Construction from Wolfforth, Texas, serving Lubbock and the surrounding South Plains.
+            I’ve worked in construction for 25 years, including over 20 years as an electrician.
+          </p>
+          <p style="margin-top:12px">
+            I help homeowners and rental managers plan repairs, room updates and make-readies.
+            You deal with the person who shows up. No call center. No mystery crew.
+          </p>
+        </div>
       </div>
       <div class="card">
         <h3>What “Cross Buck” means</h3>
